@@ -1,0 +1,14 @@
+{
+  "name": "mellow-aim-keygen-system",
+  "version": "1.0.0",
+  "description": "Key generation and verification system for Mellow Aim.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "uuid": "^9.0.0"
+  }
+}

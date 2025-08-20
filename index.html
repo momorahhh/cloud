@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mellow Aim Key Generator</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; margin: 0; }
+        .container { text-align: center; padding: 2rem; background-color: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { font-size: 1rem; padding: 0.8rem 1.5rem; cursor: pointer; border: none; background-color: #007bff; color: white; border-radius: 5px; }
+        #key-display { margin-top: 1.5rem; padding: 1rem; background-color: #e9ecef; border-radius: 5px; font-family: monospace; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mellow Aim Key Generator</h1>
+        <button onclick="generateKey()">Generate Key</button>
+        <div id="key-display">Your new key will appear here...</div>
+    </div>
+
+    <script>
+        async function generateKey() {
+            const keyDisplay = document.getElementById('key-display');
+            keyDisplay.textContent = 'Generating...';
+
+            try {
+                const response = await fetch('/generate-key', { method: 'POST' });
+                const data = await response.json();
+
+                if (response.ok) {
+                    keyDisplay.textContent = data.key;
+                } else {
+                    throw new Error(data.message || 'Failed to generate key.');
+                }
+            } catch (error) {
+                keyDisplay.textContent = `Error: ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
